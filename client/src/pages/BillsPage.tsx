@@ -4,9 +4,11 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Badge } from "@/components/ui/badge";
 import { Loader2, FileText } from "lucide-react";
 import { format } from "date-fns";
+import { useLocation } from "wouter";
 
 export default function BillsPage() {
   const { data: bills, isLoading } = useBills();
+  const [, setLocation] = useLocation();
 
   return (
     <div className="flex h-screen bg-background">
@@ -45,7 +47,10 @@ export default function BillsPage() {
                     </TableCell>
                     <TableCell className="text-right font-bold">₹{bill.grandTotal}</TableCell>
                     <TableCell className="text-right">
-                      <button className="text-primary hover:underline text-sm flex items-center justify-end w-full">
+                      <button
+                        onClick={() => setLocation(`/public/bill/${bill.publicId}`)}
+                        className="text-primary hover:underline text-sm flex items-center justify-end w-full"
+                      >
                         <FileText className="h-3 w-3 mr-1" /> View
                       </button>
                     </TableCell>
